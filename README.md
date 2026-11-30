@@ -24,3 +24,6 @@ gradle --no-daemon assembleDebug
 The APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
 
 GitHub Actions also builds the APK on pushes and manual workflow dispatch. Download the artifact named `phantom-crystal-debug-apk` from the successful workflow run.
+
+
+Build workflow is configured under `.github/workflows/android-apk.yml`.
