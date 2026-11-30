@@ -223,7 +223,7 @@ class MainActivity : Activity() {
 
     private fun openPrivateDnsSettings() {
         if (android.os.Build.VERSION.SDK_INT >= 28) {
-            try { startActivity(Intent(Settings.ACTION_PRIVATE_DNS_SETTINGS)) }
+            try { startActivity(Intent("android.settings.PRIVATE_DNS_SETTINGS")) }
             catch (_: Exception) { startActivity(Intent(Settings.ACTION_SETTINGS)) }
         } else {
             AlertDialog.Builder(this).setMessage("إعداد DNS الخاص يتطلب Android 9 أو أحدث، ويُضبط من إعدادات النظام وليس داخل WebView.")
