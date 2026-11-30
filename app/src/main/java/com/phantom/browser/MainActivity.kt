@@ -585,14 +585,21 @@ class MainActivity : Activity() {
             hint = "ابحث عن كلمة في الصفحة"
             setSingleLine(true)
         }
-        AlertDialog.Builder(this).setTitle("البحث في الصفحة").setView(query)
-            .setPositiveButton("بحث") { _, _ ->
+        val dialog = AlertDialog.Builder(this).setTitle("البحث في الصفحة").setView(query)
+            .setPositiveButton("بحث", null)
+            .setNeutralButton("التالي", null)
+            .setNegativeButton("إغلاق") { _, _ -> current()?.webView?.clearMatches() }
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val text = query.text.toString()
                 if (text.isNotBlank()) current()?.webView?.findAllAsync(text)
             }
-            .setNeutralButton("التالي") { _, _ -> current()?.webView?.findNext(true) }
-            .setNegativeButton("إغلاق") { _, _ -> current()?.webView?.clearMatches() }
-            .show()
+            dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+                current()?.webView?.findNext(true)
+            }
+        }
+        dialog.show()
     }
 
     private fun translateCurrentPage() {
@@ -645,7 +652,7 @@ class MainActivity : Activity() {
             putExtra("start_url", tab.url)
         }
         val shortcut = ShortcutInfo.Builder(this, "phantom_" + System.currentTimeMillis())
-            .setShortLabel(tab.title.take(20).ifBlank { "Phantom" })
+            .setShortLabel(tab.title.take(10).ifBlank { "Phantom" })
             .setIntent(intent)
             .setIcon(Icon.createWithResource(this, applicationInfo.icon))
             .build()
@@ -908,7 +915,7 @@ class MainActivity : Activity() {
     private fun showDeveloperSettings() {
         val enabled = prefs.getBoolean("web_debugging", false)
         AlertDialog.Builder(this).setTitle("Developer options")
-            .setMessage("تصحيح WebView عن بُعد: " + if (enabled) "مفعّل" else "متوقف" +
+            .setMessage("تصحيح WebView عن بُعد: " + (if (enabled) "مفعّل" else "متوقف") +
                 "\nلا تفعّل هذا الخيار إلا أثناء تطوير التطبيق؛ فقد يسمح لأدوات التطوير بفحص محتوى الصفحات.")
             .setPositiveButton(if (enabled) "إيقاف" else "تفعيل") { _, _ ->
                 val next = !enabled
