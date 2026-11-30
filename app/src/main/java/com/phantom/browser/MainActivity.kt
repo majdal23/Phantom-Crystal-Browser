@@ -244,7 +244,7 @@ class MainActivity : Activity() {
             override fun onPageFinished(view: WebView, url: String) {
                 val tab = tabs.firstOrNull { it.id == tabId } ?: return
                 tab.url = url
-                tab.title = view.title?.take(22)?.ifBlank { null } ?: (Uri.parse(url).host ?: "موقع")
+                tab.title = view.title?.take(22)?.takeIf { it.isNotBlank() } ?: (Uri.parse(url).host ?: "موقع")
                 if (activeTabId == tabId) {
                     address.setText(url)
                     progress.visibility = View.GONE
